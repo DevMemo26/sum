@@ -3,5 +3,5 @@ set -o errexit
 
 npm install
 npx prisma generate
-npx prisma migrate deploy --schema=./prisma/schema.prisma --url="$DIRECT_URL"
+npx prisma migrate deploy --config=./prisma.config.ts --schema=./prisma/schema.prisma
 npx tsc
