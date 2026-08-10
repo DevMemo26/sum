@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Course {
+  id       String    @id @default(uuid())
+  name     String
+  code     String    @unique
+  sections Section[]
+}
+
+model Section {
+  id        String     @id @default(uuid())
+  code      String
+  professor String
+  courseId  String
+  course    Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  schedules Schedule[]
+
+  @@unique([courseId, code])
+}
+
+model Schedule {
+  id        String  @id @default(uuid())
+  dayOfWeek Int
+  startTime Int
+  endTime   Int
+  sectionId String
+  section   Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+}
